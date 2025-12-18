@@ -4,18 +4,22 @@ let currentSlide = 1;
 const totalSlides = 8;
 let particles = [];
 
-// Система частиц
+// Система частиц (оптимизирована для мобильных)
 function createParticles() {
     const container = document.getElementById('particles-container');
     if (!container) return;
     
+    // Определяем количество частиц в зависимости от устройства
+    const isMobile = window.innerWidth <= 768;
+    const particleCount = isMobile ? 20 : 50;
+    
     const colors = ['rgba(139, 92, 246, 0.6)', 'rgba(236, 72, 153, 0.6)', 'rgba(6, 182, 212, 0.6)', 'rgba(99, 102, 241, 0.6)'];
     
-    for (let i = 0; i < 50; i++) {
+    for (let i = 0; i < particleCount; i++) {
         const particle = document.createElement('div');
         particle.className = 'particle';
         
-        const size = Math.random() * 4 + 2;
+        const size = isMobile ? (Math.random() * 3 + 1) : (Math.random() * 4 + 2);
         const color = colors[Math.floor(Math.random() * colors.length)];
         
         particle.style.width = size + 'px';
@@ -58,7 +62,9 @@ function init3D() {
             antialias: true 
         });
         renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.setPixelRatio(window.devicePixelRatio);
+        // Оптимизация для мобильных устройств
+        const isMobile = window.innerWidth <= 768;
+        renderer.setPixelRatio(isMobile ? Math.min(window.devicePixelRatio, 2) : window.devicePixelRatio);
         
         // Добавляем освещение
         addLights();
@@ -460,8 +466,12 @@ function addLights() {
     scene.add(pointLight2);
 }
 
-// Анимация
-function animate() {
+// Анимация (оптимизирована для мобильных)
+let lastFrameTime = 0;
+const targetFPS = 60;
+const frameInterval = 1000 / targetFPS;
+
+function animate(currentTime) {
     requestAnimationFrame(animate);
     
     // Проверяем, что сцена и рендерер инициализированы
@@ -469,15 +479,23 @@ function animate() {
         return;
     }
     
-    const time = Date.now() * 0.001;
+    // Оптимизация FPS для мобильных устройств
+    const isMobile = window.innerWidth <= 768;
+    if (isMobile && currentTime - lastFrameTime < frameInterval * 1.5) {
+        return;
+    }
+    lastFrameTime = currentTime;
+    
+    const time = currentTime * 0.001;
     
     // Анимация объектов в зависимости от текущего слайда
     updateSlideObjects(currentSlide, time);
     
-    // Вращение камеры (более динамичное)
-    camera.position.x = Math.sin(time * 0.15) * 1;
-    camera.position.y = Math.cos(time * 0.2) * 0.5;
-    camera.position.z = 5 + Math.sin(time * 0.1) * 0.5;
+    // Вращение камеры (менее интенсивное на мобильных)
+    const cameraIntensity = isMobile ? 0.5 : 1;
+    camera.position.x = Math.sin(time * 0.15) * 1 * cameraIntensity;
+    camera.position.y = Math.cos(time * 0.2) * 0.5 * cameraIntensity;
+    camera.position.z = 5 + Math.sin(time * 0.1) * 0.5 * cameraIntensity;
     camera.lookAt(0, 0, 0);
     
     renderer.render(scene, camera);
@@ -551,9 +569,27 @@ function updateSlideObjects(slideNum, time) {
 
 // Обработка изменения размера окна
 function onWindowResize() {
+    if (!camera || !renderer) return;
+    
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
+    
+    // Пересоздаем частицы при изменении размера (для адаптивности)
+    const isMobile = window.innerWidth <= 768;
+    const container = document.getElementById('particles-container');
+    if (container) {
+        const currentParticles = container.querySelectorAll('.particle');
+        const shouldHaveParticles = !isMobile;
+        
+        if (shouldHaveParticles && currentParticles.length < 20) {
+            // Добавляем частицы если их мало
+            createParticles();
+        } else if (!shouldHaveParticles && currentParticles.length > 0) {
+            // Удаляем частицы на мобильных
+            currentParticles.forEach(p => p.remove());
+        }
+    }
 }
 
 // Навигация между слайдами
@@ -604,6 +640,55 @@ function initNavigation() {
         }
     });
     
+    // Touch-жесты для мобильных устройств
+    let touchStartX = 0;
+    let touchEndX = 0;
+    let touchStartY = 0;
+    let touchEndY = 0;
+    
+    const slidesContainer = document.getElementById('slides-container');
+    
+    slidesContainer.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+    
+    slidesContainer.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        touchEndY = e.changedTouches[0].screenY;
+        handleSwipe();
+    }, { passive: true });
+    
+    function handleSwipe() {
+        const deltaX = touchEndX - touchStartX;
+        const deltaY = touchEndY - touchStartY;
+        const minSwipeDistance = 50;
+        
+        // Проверяем, что это горизонтальный свайп (не вертикальный скролл)
+        if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > minSwipeDistance) {
+            if (deltaX > 0 && currentSlide > 1) {
+                // Свайп вправо - предыдущий слайд
+                goToSlide(currentSlide - 1);
+            } else if (deltaX < 0 && currentSlide < totalSlides) {
+                // Свайп влево - следующий слайд
+                goToSlide(currentSlide + 1);
+            }
+        }
+    }
+    
+    // Предотвращаем скролл при свайпе
+    let lastTouchY = 0;
+    slidesContainer.addEventListener('touchmove', (e) => {
+        const currentY = e.touches[0].clientY;
+        const currentX = e.touches[0].clientX;
+        
+        // Если горизонтальный свайп больше вертикального, предотвращаем скролл
+        if (Math.abs(currentX - touchStartX) > Math.abs(currentY - touchStartY)) {
+            e.preventDefault();
+        }
+        lastTouchY = currentY;
+    }, { passive: false });
+    
     // Обновление состояния кнопок
     function updateButtons() {
         prevBtn.disabled = currentSlide === 1;
@@ -648,6 +733,11 @@ function goToSlide(slideNum) {
         return;
     }
     
+    // Тактильная обратная связь на мобильных устройствах
+    if (navigator.vibrate) {
+        navigator.vibrate(50);
+    }
+    
     // Удаляем класс active у всех слайдов (на всякий случай)
     document.querySelectorAll('.slide').forEach(slide => {
         slide.classList.remove('active');
@@ -668,6 +758,11 @@ function goToSlide(slideNum) {
     // Показ/скрытие 3D объектов
     if (typeof update3DObjectsVisibility === 'function') {
         update3DObjectsVisibility();
+    }
+    
+    // Прокрутка к началу слайда на мобильных
+    if (window.innerWidth <= 768) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     
     console.log(`Слайд ${slideNum} активирован`);
