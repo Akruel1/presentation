@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Функции менеджмента в социокультурной сфере - Презентация</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="particles-container"></div>
+    <canvas id="canvas-3d"></canvas>
+    
+    <div id="slides-container">
+        <!-- Слайд 1: Титульный -->
+        <div class="slide active" id="slide-1">
+            <div class="slide-content">
+                <div class="university-header">
+                    <h1 class="university-name">ПРИДНЕСТРОВСКИЙ ГОСУДАРСТВЕННЫЙ УНИВЕРСИТЕТ<br>им. Т.Г. Шевченко</h1>
+                    <h2 class="university-branch">Рыбницкий филиал</h2>
+                    <p class="department">Кафедра языка, культуры и педагогических наук</p>
+                </div>
+                <div class="title-section">
+                    <h2 class="course-title">ФУНКЦИИ МЕНЕДЖМЕНТА<br>В СОЦИОКУЛЬТУРНОЙ СФЕРЕ</h2>
+                    <div class="info-block">
+                        <p class="student"><strong>Автор:</strong> Лупашку Е.М., студентка РФ24ВР62СКД1<br>направление «СКД»</p>
+                        <p class="supervisor"><strong>Научный руководитель:</strong> к. пед. н., доц. Т.А. Лозан</p>
+                        <p class="location-year">Рыбница, 2025</p>
+                    </div>
+                </div>
+                <div id="book-3d" class="book-3d"></div>
+                <div id="university-building" class="university-building"></div>
+            </div>
+        </div>
+
+        <!-- Слайд 2: Введение -->
+        <div class="slide" id="slide-2">
+            <div class="slide-content">
+                <h2 class="slide-title">Введение</h2>
+                <div class="intro-content">
+                    <div class="intro-card">
+                        <h3>Актуальность</h3>
+                        <p>Управление учреждениями культуры в условиях изменений социально-экономической среды и ограниченных ресурсов. Особое внимание — хореографические коллективы.</p>
+                    </div>
+                    <div class="intro-card">
+                        <h3>Цель работы</h3>
+                        <p>Изучение функций менеджмента и анализ их реализации в хореографических коллективах.</p>
+                    </div>
+                    <div class="intro-card tasks-card">
+                        <h3>Задачи</h3>
+                        <ul class="tasks-list">
+                            <li>Раскрыть сущность менеджмента в социально-культурной сфере</li>
+                            <li>Охарактеризовать функции менеджмента</li>
+                            <li>Определить особенности реализации в хореографических коллективах</li>
+                            <li>Выявить проблемы управления</li>
+                            <li>Предложить рекомендации</li>
+                        </ul>
+                    </div>
+                </div>
+                <div id="globe-3d" class="globe-3d"></div>
+                <div class="arrows-animation">
+                    <div class="arrow arrow-1"></div>
+                    <div class="arrow arrow-2"></div>
+                    <div class="arrow arrow-3"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 3: Глава 1.1 -->
+        <div class="slide" id="slide-3">
+            <div class="slide-content">
+                <h2 class="slide-title">Сущность и особенности менеджмента<br>в социально-культурной сфере</h2>
+                <div class="chapter-content">
+                    <div class="chapter-text">
+                        <p>Управление учреждениями культуры с учётом творческого и гуманистического характера деятельности.</p>
+                        <p class="functions-intro"><strong>Ключевые функции:</strong> планирование, организация, мотивация, контроль, координация</p>
+                    </div>
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <div class="feature-icon">👤</div>
+                            <h4>Гуманистическая направленность</h4>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🎨</div>
+                            <h4>Творческий характер деятельности</h4>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🏛️</div>
+                            <h4>Социальная значимость</h4>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">📊</div>
+                            <h4>Ограниченность ресурсов</h4>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">👥</div>
+                            <h4>Многообразие целевых групп</h4>
+                        </div>
+                    </div>
+                </div>
+                <div id="floating-icons" class="floating-icons"></div>
+            </div>
+        </div>
+
+        <!-- Слайд 4: Глава 1.2 (Функции менеджмента) -->
+        <div class="slide" id="slide-4">
+            <div class="slide-content">
+                <h2 class="slide-title">Основные функции менеджмента</h2>
+                <div class="functions-grid-new">
+                    <div class="function-card-new" data-function="planning">
+                        <div class="card-icon-wrapper">
+                            <div class="card-icon">📅</div>
+                            <div class="icon-glow"></div>
+                        </div>
+                        <h3 class="card-title">Планирование</h3>
+                        <div class="card-details">
+                            <span class="detail-item">Стратегия</span>
+                            <span class="detail-item">Репертуар</span>
+                            <span class="detail-item">Графики</span>
+                            <span class="detail-item">Гибкость</span>
+                        </div>
+                        <div class="card-glow"></div>
+                    </div>
+                    
+                    <div class="function-card-new" data-function="organization">
+                        <div class="card-icon-wrapper">
+                            <div class="card-icon">⚙️</div>
+                            <div class="icon-glow"></div>
+                        </div>
+                        <h3 class="card-title">Организация</h3>
+                        <div class="card-details">
+                            <span class="detail-item">Структура</span>
+                            <span class="detail-item">Роли</span>
+                            <span class="detail-item">Материальная база</span>
+                        </div>
+                        <div class="card-glow"></div>
+                    </div>
+                    
+                    <div class="function-card-new" data-function="motivation">
+                        <div class="card-icon-wrapper">
+                            <div class="card-icon">🏆</div>
+                            <div class="icon-glow"></div>
+                        </div>
+                        <h3 class="card-title">Мотивация</h3>
+                        <div class="card-details">
+                            <span class="detail-item">Нематериальные стимулы</span>
+                            <span class="detail-item">Психологический климат</span>
+                        </div>
+                        <div class="card-glow"></div>
+                    </div>
+                    
+                    <div class="function-card-new" data-function="control">
+                        <div class="card-icon-wrapper">
+                            <div class="card-icon">📈</div>
+                            <div class="icon-glow"></div>
+                        </div>
+                        <h3 class="card-title">Контроль</h3>
+                        <div class="card-details">
+                            <span class="detail-item">Оценка качества</span>
+                            <span class="detail-item">Корректировка</span>
+                            <span class="detail-item">Поддержка роста</span>
+                        </div>
+                        <div class="card-glow"></div>
+                    </div>
+                    
+                    <div class="function-card-new" data-function="coordination">
+                        <div class="card-icon-wrapper">
+                            <div class="card-icon">🤝</div>
+                            <div class="icon-glow"></div>
+                        </div>
+                        <h3 class="card-title">Координация</h3>
+                        <div class="card-details">
+                            <span class="detail-item">Согласованность действий</span>
+                            <span class="detail-item">Предотвращение конфликтов</span>
+                        </div>
+                        <div class="card-glow"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 5: Таблица функций -->
+        <div class="slide" id="slide-5">
+            <div class="slide-content">
+                <h2 class="slide-title">Влияние функций менеджмента на эффективность работы</h2>
+                <div class="table-container">
+                    <table class="functions-table" id="functions-table">
+                        <thead>
+                            <tr>
+                                <th>Функция менеджмента</th>
+                                <th>Влияние на эффективность</th>
+                                <th>Примеры в учреждениях культуры</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Планирование</strong></td>
+                                <td>Оптимальное распределение ресурсов, прогнозирование</td>
+                                <td>Календарь выставок, расписание концертов, бюджет мероприятий</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Организация</strong></td>
+                                <td>Чёткое распределение обязанностей</td>
+                                <td>Формирование отделов (художественный, административный)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Мотивация</strong></td>
+                                <td>Повышение вовлечённости и качества работы</td>
+                                <td>Программы повышения квалификации, участие в конкурсах</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Контроль</strong></td>
+                                <td>Снижение ошибок, соблюдение стандартов</td>
+                                <td>Анализ посещаемости, внутренние проверки</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Координация</strong></td>
+                                <td>Согласование действий подразделений</td>
+                                <td>Подготовка концертов, совместная работа отделов</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 6: Глава 2.1 (Практика) -->
+        <div class="slide" id="slide-6">
+            <div class="slide-content">
+                <h2 class="slide-title">Анализ практического применения<br>функций менеджмента</h2>
+                <div class="practice-content">
+                    <div class="practice-section">
+                        <h3>Планирование</h3>
+                        <p>Комплексный подход, стратегические и текущие задачи</p>
+                    </div>
+                    <div class="practice-section">
+                        <h3>Организация</h3>
+                        <p>Распределение ролей, обеспечение ресурсов, проблемы с координацией</p>
+                    </div>
+                    <div class="practice-section">
+                        <h3>Мотивация</h3>
+                        <p>Нематериальные стимулы, психологический климат</p>
+                    </div>
+                    <div class="practice-section">
+                        <h3>Контроль</h3>
+                        <p>Текущий, итоговый; проблемы формального контроля</p>
+                    </div>
+                    <div class="practice-section">
+                        <h3>Координация</h3>
+                        <p>Согласование действий участников, предотвращение конфликтов</p>
+                    </div>
+                </div>
+                <div id="stage-3d" class="stage-3d"></div>
+            </div>
+        </div>
+
+        <!-- Слайд 7: Глава 2.2 (Совершенствование) -->
+        <div class="slide" id="slide-7">
+            <div class="slide-content">
+                <h2 class="slide-title">Пути совершенствования управленческой деятельности</h2>
+                <div class="improvement-container">
+                    <div class="improvement-funnel">
+                        <div class="funnel-layer" data-layer="1">
+                            <h3>Планирование</h3>
+                            <p>Программно-целевое, гибкое</p>
+                        </div>
+                        <div class="funnel-layer" data-layer="2">
+                            <h3>Организация</h3>
+                            <p>Оптимизация структуры, комфортная творческая среда</p>
+                        </div>
+                        <div class="funnel-layer" data-layer="3">
+                            <h3>Мотивация</h3>
+                            <p>Комплексный подход, вовлечение участников в принятие решений</p>
+                        </div>
+                        <div class="funnel-layer" data-layer="4">
+                            <h3>Контроль</h3>
+                            <p>Аналитический, системный, конструктивный</p>
+                        </div>
+                        <div class="funnel-layer" data-layer="5">
+                            <h3>Координация</h3>
+                            <p>Цифровые платформы, улучшение коммуникаций</p>
+                        </div>
+                        <div class="funnel-layer" data-layer="6">
+                            <h3>Повышение компетентности</h3>
+                            <p>Семинары, обмен опытом</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 8: Заключение -->
+        <div class="slide" id="slide-8">
+            <div class="slide-content">
+                <h2 class="slide-title">Заключение</h2>
+                <div class="conclusion-content">
+                    <div class="conclusion-section">
+                        <h3>Основные выводы</h3>
+                        <ul>
+                            <li>Менеджмент в социально-культурной сфере — система, ориентированная на социально значимые цели</li>
+                            <li>Эффективная реализация функций менеджмента обеспечивает стабильность, качество и результативность</li>
+                            <li>Проблемы: формальное планирование, слабая координация, недостаточная мотивация</li>
+                        </ul>
+                    </div>
+                    <div class="conclusion-section">
+                        <h3>Рекомендации</h3>
+                        <ul>
+                            <li>Стратегическое планирование</li>
+                            <li>Оптимизация структуры</li>
+                            <li>Конструктивный контроль</li>
+                            <li>Эффективная мотивация</li>
+                            <li>Повышение компетентности руководителей</li>
+                        </ul>
+                    </div>
+                </div>
+                <div id="palace-3d" class="palace-3d"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Навигация -->
+    <div class="navigation">
+        <button class="nav-btn prev" id="prevBtn" aria-label="Предыдущий слайд">‹</button>
+        <div class="slide-indicators" id="indicators"></div>
+        <button class="nav-btn next" id="nextBtn" aria-label="Следующий слайд">›</button>
+    </div>
+
+    <!-- Прогресс-бар -->
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
