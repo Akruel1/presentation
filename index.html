@@ -6,317 +6,534 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Функции менеджмента в социокультурной сфере - Презентация</title>
+    <title>Ведущие школы менеджмента — презентация</title>
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="theme-waves">
     <div id="particles-container"></div>
     <canvas id="canvas-3d"></canvas>
     
     <div id="slides-container">
-        <!-- Слайд 1: Титульный -->
+        <!-- Слайд 1: Титульный (в стиле примера) -->
         <div class="slide active" id="slide-1">
             <div class="slide-content">
-                <div class="university-header">
-                    <h1 class="university-name">ПРИДНЕСТРОВСКИЙ ГОСУДАРСТВЕННЫЙ УНИВЕРСИТЕТ<br>им. Т.Г. Шевченко</h1>
-                    <h2 class="university-branch">Рыбницкий филиал</h2>
-                    <p class="department">Кафедра языка, культуры и педагогических наук</p>
-                </div>
-                <div class="title-section">
-                    <h2 class="course-title">ФУНКЦИИ МЕНЕДЖМЕНТА<br>В СОЦИОКУЛЬТУРНОЙ СФЕРЕ</h2>
-                    <div class="info-block">
-                        <p class="student"><strong>Автор:</strong> Лупашку Е.М., студентка РФ24ВР62СКД1<br>направление «СКД»</p>
-                        <p class="supervisor"><strong>Научный руководитель:</strong> к. пед. н., доц. Т.А. Лозан</p>
-                        <p class="location-year">Рыбница, 2025</p>
+                <div class="cover">
+                    <div class="cover-waves" aria-hidden="true">
+                        <svg class="cover-wave wave-top" viewBox="0 0 1200 260" preserveAspectRatio="none">
+                            <defs>
+                                <linearGradient id="gTop" x1="0" y1="0" x2="1" y2="0">
+                                    <stop offset="0" stop-color="#ff4fd8"/>
+                                    <stop offset="0.55" stop-color="#8b5cf6"/>
+                                    <stop offset="1" stop-color="#06b6d4"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M0,120 C260,20 430,40 620,110 C820,184 960,165 1200,55 L1200,0 L0,0 Z" fill="url(#gTop)" opacity="0.85"></path>
+                            <path d="M0,190 C240,90 470,120 650,190 C870,280 1020,245 1200,135 L1200,0 L0,0 Z" fill="url(#gTop)" opacity="0.55"></path>
+                        </svg>
+                        <svg class="cover-wave wave-bottom" viewBox="0 0 1200 320" preserveAspectRatio="none">
+                            <defs>
+                                <linearGradient id="gBottom" x1="1" y1="0" x2="0" y2="0">
+                                    <stop offset="0" stop-color="#ff4fd8"/>
+                                    <stop offset="0.55" stop-color="#8b5cf6"/>
+                                    <stop offset="1" stop-color="#06b6d4"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M0,260 C240,150 400,150 600,230 C840,326 980,290 1200,175 L1200,320 L0,320 Z" fill="url(#gBottom)" opacity="0.9"></path>
+                            <path d="M0,320 C240,220 410,220 600,295 C840,395 980,340 1200,240 L1200,320 L0,320 Z" fill="url(#gBottom)" opacity="0.45"></path>
+                        </svg>
+                    </div>
+
+                    <div class="cover-head">
+                        <div class="cover-head-left">
+                            <div class="cover-label">КУРСОВАЯ РАБОТА</div>
+                            <div class="cover-uni">
+                                ПРИДНЕСТРОВСКИЙ ГОСУДАРСТВЕННЫЙ УНИВЕРСИТЕТ<br>
+                                им. Т.Г. Шевченко — Рыбницкий филиал
+                            </div>
+                        </div>
+                        <button class="cover-chip interactive" type="button" data-modal="about-deck" aria-haspopup="dialog">
+                            Как пользоваться
+                        </button>
+                    </div>
+
+                    <div class="cover-main">
+                        <div class="cover-figures" aria-hidden="true">
+                            <svg class="figures" viewBox="0 0 720 260">
+                                <g fill="#0f172a" opacity="0.9">
+                                    <g transform="translate(90,70) scale(1.05)">
+                                        <circle cx="18" cy="18" r="14"></circle>
+                                        <path d="M18,40 C5,40 0,54 0,72 L36,72 C36,54 31,40 18,40 Z"></path>
+                                        <path d="M4,76 L32,76 L28,130 L8,130 Z"></path>
+                                        <path d="M8,130 L16,130 L12,175 L2,175 Z"></path>
+                                        <path d="M20,130 L28,130 L34,175 L24,175 Z"></path>
+                                    </g>
+                                    <g transform="translate(205,55) scale(1.2)">
+                                        <circle cx="18" cy="18" r="14"></circle>
+                                        <path d="M18,40 C6,40 0,52 0,68 L36,68 C36,52 30,40 18,40 Z"></path>
+                                        <path d="M6,70 L30,70 L30,128 L6,128 Z"></path>
+                                        <path d="M8,128 L16,128 L12,175 L2,175 Z"></path>
+                                        <path d="M20,128 L28,128 L34,175 L24,175 Z"></path>
+                                    </g>
+                                    <g transform="translate(350,72) scale(1.0)">
+                                        <circle cx="18" cy="18" r="14"></circle>
+                                        <path d="M18,40 C6,40 0,54 0,72 L36,72 C36,54 30,40 18,40 Z"></path>
+                                        <path d="M2,75 L34,75 L36,115 L0,115 Z"></path>
+                                        <path d="M6,116 L30,116 L26,175 L10,175 Z"></path>
+                                    </g>
+                                    <g transform="translate(480,50) scale(1.25)">
+                                        <circle cx="18" cy="18" r="14"></circle>
+                                        <path d="M18,40 C6,40 0,52 0,68 L36,68 C36,52 30,40 18,40 Z"></path>
+                                        <path d="M8,70 L28,70 L24,130 L12,130 Z"></path>
+                                        <path d="M12,130 L18,130 L14,175 L6,175 Z"></path>
+                                        <path d="M18,130 L24,130 L30,175 L22,175 Z"></path>
+                                    </g>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <div class="cover-title">
+                            <div class="cover-kicker">по дисциплине: «Основы менеджмента социально‑культурной деятельности»</div>
+                            <h1 class="cover-h1">ВЕДУЩИЕ ШКОЛЫ<br>МЕНЕДЖМЕНТА</h1>
+                            <div class="cover-sub">
+                                Ключевые подходы, авторы, идеи — и как применять их в управлении СКД‑проектами.
+                            </div>
+                        </div>
+
+                        <div class="cover-card">
+                            <div class="cover-card-title">Выполнила</div>
+                            <div class="cover-card-body">
+                                <!-- Оставлено как в проекте -->
+                                <div class="cover-person">Лупашку Е.М.</div>
+                                <div class="cover-meta">студентка РФ24ВР62СКД1 · направление «СКД»</div>
+                            </div>
+                            <div class="cover-divider"></div>
+                            <div class="cover-card-title">Проверил(а)</div>
+                            <div class="cover-card-body">
+                                <!-- Взято со слайда -->
+                                <div class="cover-meta">канд. пед. наук, доцент</div>
+                                <div class="cover-person">Лозан Т.А.</div>
+                            </div>
+                            <div class="cover-footer">Рыбница, 2025</div>
+                        </div>
+                    </div>
+
+                    <div class="cover-hint">
+                        <span class="kbd">←</span><span class="kbd">→</span> или свайп · <span class="kbd">Esc</span> — закрыть окна
                     </div>
                 </div>
-                <div id="book-3d" class="book-3d"></div>
-                <div id="university-building" class="university-building"></div>
             </div>
         </div>
 
-        <!-- Слайд 2: Введение -->
+        <!-- Слайд 2: Оглавление + кликабельная навигация -->
         <div class="slide" id="slide-2">
             <div class="slide-content">
-                <h2 class="slide-title">Введение</h2>
-                <div class="intro-content">
-                    <div class="intro-card">
-                        <h3>Актуальность</h3>
-                        <p>Управление учреждениями культуры в условиях изменений социально-экономической среды и ограниченных ресурсов. Особое внимание — хореографические коллективы.</p>
-                    </div>
-                    <div class="intro-card">
-                        <h3>Цель работы</h3>
-                        <p>Изучение функций менеджмента и анализ их реализации в хореографических коллективах.</p>
-                    </div>
-                    <div class="intro-card tasks-card">
-                        <h3>Задачи</h3>
-                        <ul class="tasks-list">
-                            <li>Раскрыть сущность менеджмента в социально-культурной сфере</li>
-                            <li>Охарактеризовать функции менеджмента</li>
-                            <li>Определить особенности реализации в хореографических коллективах</li>
-                            <li>Выявить проблемы управления</li>
-                            <li>Предложить рекомендации</li>
-                        </ul>
-                    </div>
+                <div class="slide-head">
+                    <h2 class="slide-title light">Маршрут презентации</h2>
+                    <div class="slide-caption">Нажимайте на разделы — они ведут к соответствующим слайдам. Карточки со значком «↗» открывают подробности.</div>
                 </div>
-                <div id="globe-3d" class="globe-3d"></div>
-                <div class="arrows-animation">
-                    <div class="arrow arrow-1"></div>
-                    <div class="arrow arrow-2"></div>
-                    <div class="arrow arrow-3"></div>
+
+                <div class="grid-2">
+                    <div class="panel">
+                        <div class="panel-title">Карта школ (быстрый переход)</div>
+                        <div class="toc">
+                            <button class="toc-item interactive" type="button" data-goto="3">Научное управление (Тейлор) <span class="toc-badge">→</span></button>
+                            <button class="toc-item interactive" type="button" data-goto="4">Административная школа (Файоль) <span class="toc-badge">→</span></button>
+                            <button class="toc-item interactive" type="button" data-goto="5">Бюрократическая школа (Вебер) <span class="toc-badge">→</span></button>
+                            <button class="toc-item interactive" type="button" data-goto="6">Человеческие отношения (Мэйо) <span class="toc-badge">→</span></button>
+                            <button class="toc-item interactive" type="button" data-goto="7">Поведенческие науки <span class="toc-badge">→</span></button>
+                            <button class="toc-item interactive" type="button" data-goto="8">Количественная школа <span class="toc-badge">→</span></button>
+                            <button class="toc-item interactive" type="button" data-goto="9">Системный подход <span class="toc-badge">→</span></button>
+                            <button class="toc-item interactive" type="button" data-goto="10">Ситуационный подход <span class="toc-badge">→</span></button>
+                            <button class="toc-item interactive" type="button" data-goto="11">Сравнение школ (матрица) <span class="toc-badge">→</span></button>
+                            <button class="toc-item interactive" type="button" data-goto="12">Применение в СКД + выводы <span class="toc-badge">→</span></button>
+                        </div>
+                    </div>
+
+                    <div class="panel panel-accent">
+                        <div class="panel-title">Что считать «ведущими школами»</div>
+                        <div class="chips">
+                            <button class="chip interactive" type="button" data-modal="criteria" aria-haspopup="dialog">Критерии выделения ↗</button>
+                            <button class="chip interactive" type="button" data-modal="timeline" aria-haspopup="dialog">Хронология ↗</button>
+                            <button class="chip interactive" type="button" data-modal="terms" aria-haspopup="dialog">Термины ↗</button>
+                        </div>
+                        <div class="callout">
+                            <div class="callout-title">Подсказка</div>
+                            <div class="callout-text">Элементы с мягким «свечением» реагируют на курсор/палец. Это не просто декор — они открывают заметки, мини‑кейсы и сравнения.</div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <!-- Слайд 3: Глава 1.1 -->
+        <!-- Слайд 3: Научное управление -->
         <div class="slide" id="slide-3">
             <div class="slide-content">
-                <h2 class="slide-title">Сущность и особенности менеджмента<br>в социально-культурной сфере</h2>
-                <div class="chapter-content">
-                    <div class="chapter-text">
-                        <p>Управление учреждениями культуры с учётом творческого и гуманистического характера деятельности.</p>
-                        <p class="functions-intro"><strong>Ключевые функции:</strong> планирование, организация, мотивация, контроль, координация</p>
+                <div class="slide-head">
+                    <h2 class="slide-title light">Научное управление</h2>
+                    <div class="slide-caption">Ф. Тейлор · Ф. и Л. Гилбреты · Г. Гантт — «эффективность через стандарты и измерение».</div>
+                </div>
+
+                <div class="schools-layout">
+                    <div class="school-hero">
+                        <div class="school-hero-badge">1900–1920</div>
+                        <h3 class="school-hero-title">Когда важны нормы, время и последовательность операций</h3>
+                        <p class="school-hero-text">
+                            Идея школы: разобрать работу на операции, измерить, стандартизировать и обучить «лучшему способу».
+                            Это усиливает производительность, но может конфликтовать с творческими процессами без корректной адаптации.
+                        </p>
+                        <div class="school-actions">
+                            <button class="btn primary interactive" type="button" data-modal="taylor" aria-haspopup="dialog">Мини‑разбор идей ↗</button>
+                            <button class="btn ghost interactive" type="button" data-modal="gantt" aria-haspopup="dialog">Диаграмма Гантта ↗</button>
+                        </div>
                     </div>
-                    <div class="features-grid">
-                        <div class="feature-item">
-                            <div class="feature-icon">👤</div>
-                            <h4>Гуманистическая направленность</h4>
-                        </div>
-                        <div class="feature-item">
-                            <div class="feature-icon">🎨</div>
-                            <h4>Творческий характер деятельности</h4>
-                        </div>
-                        <div class="feature-item">
-                            <div class="feature-icon">🏛️</div>
-                            <h4>Социальная значимость</h4>
-                        </div>
-                        <div class="feature-item">
-                            <div class="feature-icon">📊</div>
-                            <h4>Ограниченность ресурсов</h4>
-                        </div>
-                        <div class="feature-item">
-                            <div class="feature-icon">👥</div>
-                            <h4>Многообразие целевых групп</h4>
-                        </div>
+
+                    <div class="school-cards">
+                        <button class="school-card interactive" type="button" data-modal="taylor" aria-haspopup="dialog">
+                            <div class="school-card-top">
+                                <div class="school-card-icon">⏱</div>
+                                <div class="school-card-title">Тейлор</div>
+                                <div class="school-card-tag">нормирование</div>
+                            </div>
+                            <div class="school-card-text">Анализ операций · стандарты · подбор и обучение · стимулирование.</div>
+                            <div class="school-card-foot">Открыть ↗</div>
+                        </button>
+                        <button class="school-card interactive" type="button" data-modal="gilbreths" aria-haspopup="dialog">
+                            <div class="school-card-top">
+                                <div class="school-card-icon">🧩</div>
+                                <div class="school-card-title">Гилбреты</div>
+                                <div class="school-card-tag">движения</div>
+                            </div>
+                            <div class="school-card-text">Микродвижения · эргономика · сокращение потерь.</div>
+                            <div class="school-card-foot">Открыть ↗</div>
+                        </button>
+                        <button class="school-card interactive" type="button" data-modal="gantt" aria-haspopup="dialog">
+                            <div class="school-card-top">
+                                <div class="school-card-icon">📈</div>
+                                <div class="school-card-title">Гантт</div>
+                                <div class="school-card-tag">план‑график</div>
+                            </div>
+                            <div class="school-card-text">Визуализация сроков · контроль выполнения · зависимости задач.</div>
+                            <div class="school-card-foot">Открыть ↗</div>
+                        </button>
                     </div>
                 </div>
-                <div id="floating-icons" class="floating-icons"></div>
             </div>
         </div>
 
-        <!-- Слайд 4: Глава 1.2 (Функции менеджмента) -->
+        <!-- Слайд 4: Административная школа -->
         <div class="slide" id="slide-4">
             <div class="slide-content">
-                <h2 class="slide-title">Основные функции менеджмента</h2>
-                <div class="functions-grid-new">
-                    <div class="function-card-new" data-function="planning">
-                        <div class="card-icon-wrapper">
-                            <div class="card-icon">📅</div>
-                            <div class="icon-glow"></div>
+                <div class="slide-head">
+                    <h2 class="slide-title light">Административная школа</h2>
+                    <div class="slide-caption">А. Файоль — управление как универсальный процесс: принципы, структура, координация.</div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="panel">
+                        <div class="panel-title">14 принципов Файоля (выберите)</div>
+                        <div class="pill-grid">
+                            <button class="pill interactive" type="button" data-modal="fayol-principles" aria-haspopup="dialog">Разделение труда ↗</button>
+                            <button class="pill interactive" type="button" data-modal="fayol-principles" aria-haspopup="dialog">Единоначалие ↗</button>
+                            <button class="pill interactive" type="button" data-modal="fayol-principles" aria-haspopup="dialog">Дисциплина ↗</button>
+                            <button class="pill interactive" type="button" data-modal="fayol-principles" aria-haspopup="dialog">Инициатива ↗</button>
+                            <button class="pill interactive" type="button" data-modal="fayol-principles" aria-haspopup="dialog">Справедливость ↗</button>
+                            <button class="pill interactive" type="button" data-modal="fayol-principles" aria-haspopup="dialog">Стабильность персонала ↗</button>
                         </div>
-                        <h3 class="card-title">Планирование</h3>
-                        <div class="card-details">
-                            <span class="detail-item">Стратегия</span>
-                            <span class="detail-item">Репертуар</span>
-                            <span class="detail-item">Графики</span>
-                            <span class="detail-item">Гибкость</span>
+                        <div class="note">
+                            Нажатие открывает заметку‑шпаргалку (в модальном окне) + пример для учреждения культуры.
                         </div>
-                        <div class="card-glow"></div>
                     </div>
-                    
-                    <div class="function-card-new" data-function="organization">
-                        <div class="card-icon-wrapper">
-                            <div class="card-icon">⚙️</div>
-                            <div class="icon-glow"></div>
+
+                    <div class="panel panel-accent">
+                        <div class="panel-title">5 функций управления (Файоль)</div>
+                        <div class="steps">
+                            <div class="step interactive" role="button" tabindex="0" data-modal="fayol-functions" aria-haspopup="dialog">
+                                <div class="step-num">1</div><div class="step-body"><div class="step-title">Планировать</div><div class="step-text">ставить цели, выбирать средства</div></div>
+                            </div>
+                            <div class="step interactive" role="button" tabindex="0" data-modal="fayol-functions" aria-haspopup="dialog">
+                                <div class="step-num">2</div><div class="step-body"><div class="step-title">Организовать</div><div class="step-text">структура, ресурсы, роли</div></div>
+                            </div>
+                            <div class="step interactive" role="button" tabindex="0" data-modal="fayol-functions" aria-haspopup="dialog">
+                                <div class="step-num">3</div><div class="step-body"><div class="step-title">Распоряжаться</div><div class="step-text">руководить, давать задания</div></div>
+                            </div>
+                            <div class="step interactive" role="button" tabindex="0" data-modal="fayol-functions" aria-haspopup="dialog">
+                                <div class="step-num">4</div><div class="step-body"><div class="step-title">Координировать</div><div class="step-text">согласовывать действия</div></div>
+                            </div>
+                            <div class="step interactive" role="button" tabindex="0" data-modal="fayol-functions" aria-haspopup="dialog">
+                                <div class="step-num">5</div><div class="step-body"><div class="step-title">Контролировать</div><div class="step-text">проверять исполнение</div></div>
+                            </div>
                         </div>
-                        <h3 class="card-title">Организация</h3>
-                        <div class="card-details">
-                            <span class="detail-item">Структура</span>
-                            <span class="detail-item">Роли</span>
-                            <span class="detail-item">Материальная база</span>
-                        </div>
-                        <div class="card-glow"></div>
-                    </div>
-                    
-                    <div class="function-card-new" data-function="motivation">
-                        <div class="card-icon-wrapper">
-                            <div class="card-icon">🏆</div>
-                            <div class="icon-glow"></div>
-                        </div>
-                        <h3 class="card-title">Мотивация</h3>
-                        <div class="card-details">
-                            <span class="detail-item">Нематериальные стимулы</span>
-                            <span class="detail-item">Психологический климат</span>
-                        </div>
-                        <div class="card-glow"></div>
-                    </div>
-                    
-                    <div class="function-card-new" data-function="control">
-                        <div class="card-icon-wrapper">
-                            <div class="card-icon">📈</div>
-                            <div class="icon-glow"></div>
-                        </div>
-                        <h3 class="card-title">Контроль</h3>
-                        <div class="card-details">
-                            <span class="detail-item">Оценка качества</span>
-                            <span class="detail-item">Корректировка</span>
-                            <span class="detail-item">Поддержка роста</span>
-                        </div>
-                        <div class="card-glow"></div>
-                    </div>
-                    
-                    <div class="function-card-new" data-function="coordination">
-                        <div class="card-icon-wrapper">
-                            <div class="card-icon">🤝</div>
-                            <div class="icon-glow"></div>
-                        </div>
-                        <h3 class="card-title">Координация</h3>
-                        <div class="card-details">
-                            <span class="detail-item">Согласованность действий</span>
-                            <span class="detail-item">Предотвращение конфликтов</span>
-                        </div>
-                        <div class="card-glow"></div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Слайд 5: Таблица функций -->
+        <!-- Слайд 5: Бюрократическая школа -->
         <div class="slide" id="slide-5">
             <div class="slide-content">
-                <h2 class="slide-title">Влияние функций менеджмента на эффективность работы</h2>
-                <div class="table-container">
-                    <table class="functions-table" id="functions-table">
-                        <thead>
-                            <tr>
-                                <th>Функция менеджмента</th>
-                                <th>Влияние на эффективность</th>
-                                <th>Примеры в учреждениях культуры</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>Планирование</strong></td>
-                                <td>Оптимальное распределение ресурсов, прогнозирование</td>
-                                <td>Календарь выставок, расписание концертов, бюджет мероприятий</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Организация</strong></td>
-                                <td>Чёткое распределение обязанностей</td>
-                                <td>Формирование отделов (художественный, административный)</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Мотивация</strong></td>
-                                <td>Повышение вовлечённости и качества работы</td>
-                                <td>Программы повышения квалификации, участие в конкурсах</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Контроль</strong></td>
-                                <td>Снижение ошибок, соблюдение стандартов</td>
-                                <td>Анализ посещаемости, внутренние проверки</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Координация</strong></td>
-                                <td>Согласование действий подразделений</td>
-                                <td>Подготовка концертов, совместная работа отделов</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <div class="slide-head">
+                    <h2 class="slide-title light">Бюрократическая школа</h2>
+                    <div class="slide-caption">М. Вебер — «рациональная организация»: правила, компетенции, иерархия, документирование.</div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="panel">
+                        <div class="panel-title">Что даёт бюрократия (в хорошем смысле)</div>
+                        <div class="benefits">
+                            <button class="benefit interactive" type="button" data-modal="weber" aria-haspopup="dialog"><span class="b-ico">🧾</span><span class="b-txt">Прозрачность правил</span><span class="b-more">↗</span></button>
+                            <button class="benefit interactive" type="button" data-modal="weber" aria-haspopup="dialog"><span class="b-ico">🏷</span><span class="b-txt">Разделение полномочий</span><span class="b-more">↗</span></button>
+                            <button class="benefit interactive" type="button" data-modal="weber" aria-haspopup="dialog"><span class="b-ico">🧠</span><span class="b-txt">Компетентность и должности</span><span class="b-more">↗</span></button>
+                            <button class="benefit interactive" type="button" data-modal="weber" aria-haspopup="dialog"><span class="b-ico">🗂</span><span class="b-txt">Документирование процессов</span><span class="b-more">↗</span></button>
+                        </div>
+                    </div>
+                    <div class="panel panel-accent">
+                        <div class="panel-title">Риски (когда «перегиб»)</div>
+                        <div class="risk-list">
+                            <div class="risk"><span class="risk-dot"></span><span class="risk-text">формализм вместо смысла</span></div>
+                            <div class="risk"><span class="risk-dot"></span><span class="risk-text">медленные решения</span></div>
+                            <div class="risk"><span class="risk-dot"></span><span class="risk-text">низкая гибкость</span></div>
+                            <div class="risk"><span class="risk-dot"></span><span class="risk-text">«бумажная» нагрузка</span></div>
+                        </div>
+                        <button class="btn primary interactive" type="button" data-modal="weber-case" aria-haspopup="dialog">Кейс: ДК и согласования ↗</button>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <!-- Слайд 6: Глава 2.1 (Практика) -->
+        <!-- Слайд 6: Школа человеческих отношений -->
         <div class="slide" id="slide-6">
             <div class="slide-content">
-                <h2 class="slide-title">Анализ практического применения<br>функций менеджмента</h2>
-                <div class="practice-content">
-                    <div class="practice-section">
-                        <h3>Планирование</h3>
-                        <p>Комплексный подход, стратегические и текущие задачи</p>
+                <div class="slide-head">
+                    <h2 class="slide-title light">Человеческие отношения</h2>
+                    <div class="slide-caption">Э. Мэйо и «Хоторнские эксперименты» — влияние внимания, группы и климата на результат.</div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="panel">
+                        <div class="panel-title">Главная идея</div>
+                        <p class="para">
+                            Производительность зависит не только от норм и структуры, но и от отношений, неформальных групп,
+                            коммуникации, признания и вовлечённости.
+                        </p>
+                        <div class="chips">
+                            <button class="chip interactive" type="button" data-modal="mayo-hawthorne" aria-haspopup="dialog">Хоторнский эффект ↗</button>
+                            <button class="chip interactive" type="button" data-modal="group-norms" aria-haspopup="dialog">Групповые нормы ↗</button>
+                            <button class="chip interactive" type="button" data-modal="leadership" aria-haspopup="dialog">Стиль лидерства ↗</button>
+                        </div>
                     </div>
-                    <div class="practice-section">
-                        <h3>Организация</h3>
-                        <p>Распределение ролей, обеспечение ресурсов, проблемы с координацией</p>
-                    </div>
-                    <div class="practice-section">
-                        <h3>Мотивация</h3>
-                        <p>Нематериальные стимулы, психологический климат</p>
-                    </div>
-                    <div class="practice-section">
-                        <h3>Контроль</h3>
-                        <p>Текущий, итоговый; проблемы формального контроля</p>
-                    </div>
-                    <div class="practice-section">
-                        <h3>Координация</h3>
-                        <p>Согласование действий участников, предотвращение конфликтов</p>
+                    <div class="panel panel-accent">
+                        <div class="panel-title">Интерактив: «что усиливает команду?»</div>
+                        <div class="quiz" data-quiz="team">
+                            <button class="quiz-opt interactive" type="button" data-answer="good">Регулярная обратная связь и признание</button>
+                            <button class="quiz-opt interactive" type="button" data-answer="mid">Только денежная мотивация</button>
+                            <button class="quiz-opt interactive" type="button" data-answer="bad">Постоянный контроль каждой мелочи</button>
+                            <div class="quiz-result" aria-live="polite"></div>
+                        </div>
                     </div>
                 </div>
-                <div id="stage-3d" class="stage-3d"></div>
             </div>
         </div>
 
-        <!-- Слайд 7: Глава 2.2 (Совершенствование) -->
+        <!-- Слайд 7: Поведенческие науки -->
         <div class="slide" id="slide-7">
             <div class="slide-content">
-                <h2 class="slide-title">Пути совершенствования управленческой деятельности</h2>
-                <div class="improvement-container">
-                    <div class="improvement-funnel">
-                        <div class="funnel-layer" data-layer="1">
-                            <h3>Планирование</h3>
-                            <p>Программно-целевое, гибкое</p>
+                <div class="slide-head">
+                    <h2 class="slide-title light">Поведенческие науки</h2>
+                    <div class="slide-caption">Маслоу · МакГрегор · Герцберг — мотивация, потребности, стиль управления.</div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="panel">
+                        <div class="panel-title">Модель мотивации (нажмите уровни)</div>
+                        <div class="pyramid" role="group" aria-label="Пирамида потребностей">
+                            <button class="pyr lvl5 interactive" type="button" data-modal="maslow-5" aria-haspopup="dialog">Самореализация ↗</button>
+                            <button class="pyr lvl4 interactive" type="button" data-modal="maslow-4" aria-haspopup="dialog">Уважение ↗</button>
+                            <button class="pyr lvl3 interactive" type="button" data-modal="maslow-3" aria-haspopup="dialog">Принадлежность ↗</button>
+                            <button class="pyr lvl2 interactive" type="button" data-modal="maslow-2" aria-haspopup="dialog">Безопасность ↗</button>
+                            <button class="pyr lvl1 interactive" type="button" data-modal="maslow-1" aria-haspopup="dialog">Физиологические ↗</button>
                         </div>
-                        <div class="funnel-layer" data-layer="2">
-                            <h3>Организация</h3>
-                            <p>Оптимизация структуры, комфортная творческая среда</p>
-                        </div>
-                        <div class="funnel-layer" data-layer="3">
-                            <h3>Мотивация</h3>
-                            <p>Комплексный подход, вовлечение участников в принятие решений</p>
-                        </div>
-                        <div class="funnel-layer" data-layer="4">
-                            <h3>Контроль</h3>
-                            <p>Аналитический, системный, конструктивный</p>
-                        </div>
-                        <div class="funnel-layer" data-layer="5">
-                            <h3>Координация</h3>
-                            <p>Цифровые платформы, улучшение коммуникаций</p>
-                        </div>
-                        <div class="funnel-layer" data-layer="6">
-                            <h3>Повышение компетентности</h3>
-                            <p>Семинары, обмен опытом</p>
+                    </div>
+                    <div class="panel panel-accent">
+                        <div class="panel-title">Теории X и Y (МакГрегор)</div>
+                        <div class="compare">
+                            <button class="compare-card interactive" type="button" data-modal="mcgregor-x" aria-haspopup="dialog">
+                                <div class="compare-title">Теория X</div>
+                                <div class="compare-text">«Без контроля не работает» · жёсткие регламенты · внешняя мотивация.</div>
+                                <div class="compare-foot">Открыть ↗</div>
+                            </button>
+                            <button class="compare-card interactive" type="button" data-modal="mcgregor-y" aria-haspopup="dialog">
+                                <div class="compare-title">Теория Y</div>
+                                <div class="compare-text">«Люди стремятся к ответственности» · доверие · развитие.</div>
+                                <div class="compare-foot">Открыть ↗</div>
+                            </button>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Слайд 8: Заключение -->
+        <!-- Слайд 8: Количественная школа -->
         <div class="slide" id="slide-8">
             <div class="slide-content">
-                <h2 class="slide-title">Заключение</h2>
-                <div class="conclusion-content">
-                    <div class="conclusion-section">
-                        <h3>Основные выводы</h3>
-                        <ul>
-                            <li>Менеджмент в социально-культурной сфере — система, ориентированная на социально значимые цели</li>
-                            <li>Эффективная реализация функций менеджмента обеспечивает стабильность, качество и результативность</li>
-                            <li>Проблемы: формальное планирование, слабая координация, недостаточная мотивация</li>
-                        </ul>
+                <div class="slide-head">
+                    <h2 class="slide-title light">Количественная школа</h2>
+                    <div class="slide-caption">Операционный менеджмент · исследования операций · модели и оптимизация.</div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="panel">
+                        <div class="panel-title">Где помогает «математика»</div>
+                        <div class="cards-compact">
+                            <button class="mini-card interactive" type="button" data-modal="quant-1" aria-haspopup="dialog">Планирование ресурсов ↗</button>
+                            <button class="mini-card interactive" type="button" data-modal="quant-2" aria-haspopup="dialog">Очереди и поток посетителей ↗</button>
+                            <button class="mini-card interactive" type="button" data-modal="quant-3" aria-haspopup="dialog">Оптимизация расписаний ↗</button>
+                            <button class="mini-card interactive" type="button" data-modal="quant-4" aria-haspopup="dialog">Бюджетирование ↗</button>
+                        </div>
+                        <div class="note">Подсказка: в модальных окнах — короткие примеры «как применить в СКД».</div>
                     </div>
-                    <div class="conclusion-section">
-                        <h3>Рекомендации</h3>
-                        <ul>
-                            <li>Стратегическое планирование</li>
-                            <li>Оптимизация структуры</li>
-                            <li>Конструктивный контроль</li>
-                            <li>Эффективная мотивация</li>
-                            <li>Повышение компетентности руководителей</li>
-                        </ul>
+                    <div class="panel panel-accent">
+                        <div class="panel-title">Мини‑демо: «нагрузка на зал»</div>
+                        <div class="meter" data-meter>
+                            <div class="meter-top">
+                                <div class="meter-label">Посещаемость</div>
+                                <button class="chip interactive" type="button" data-meter-action="rand">Сгенерировать</button>
+                            </div>
+                            <div class="meter-bar" aria-hidden="true"><div class="meter-fill"></div></div>
+                            <div class="meter-text" aria-live="polite"></div>
+                        </div>
                     </div>
                 </div>
-                <div id="palace-3d" class="palace-3d"></div>
+            </div>
+        </div>
+
+        <!-- Слайд 9: Системный подход -->
+        <div class="slide" id="slide-9">
+            <div class="slide-content">
+                <div class="slide-head">
+                    <h2 class="slide-title light">Системный подход</h2>
+                    <div class="slide-caption">Организация как система: элементы, связи, входы/выходы, обратная связь.</div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="panel">
+                        <div class="panel-title">Схема (кликабельные узлы)</div>
+                        <div class="system-map" role="group" aria-label="Системная схема">
+                            <button class="node n-in interactive" type="button" data-modal="system-input" aria-haspopup="dialog">Входы ↗</button>
+                            <button class="node n-proc interactive" type="button" data-modal="system-process" aria-haspopup="dialog">Процессы ↗</button>
+                            <button class="node n-out interactive" type="button" data-modal="system-output" aria-haspopup="dialog">Выходы ↗</button>
+                            <button class="node n-fb interactive" type="button" data-modal="system-feedback" aria-haspopup="dialog">Обратная связь ↗</button>
+                            <div class="system-lines" aria-hidden="true"></div>
+                        </div>
+                    </div>
+                    <div class="panel panel-accent">
+                        <div class="panel-title">Пример для СКД</div>
+                        <p class="para">Культурное мероприятие можно рассматривать как систему: ресурсы → подготовка → событие → результат → анализ и улучшения.</p>
+                        <button class="btn primary interactive" type="button" data-modal="system-case" aria-haspopup="dialog">Кейс: фестиваль ↗</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 10: Ситуационный подход -->
+        <div class="slide" id="slide-10">
+            <div class="slide-content">
+                <div class="slide-head">
+                    <h2 class="slide-title light">Ситуационный подход</h2>
+                    <div class="slide-caption">Нет «лучшего» метода: выбираем стиль и инструменты под контекст, людей и среду.</div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="panel">
+                        <div class="panel-title">Выберите ситуацию (мини‑кейс)</div>
+                        <div class="scenario" data-scenario>
+                            <button class="scenario-card interactive" type="button" data-scenario-id="a">Срочная замена участника перед выступлением</button>
+                            <button class="scenario-card interactive" type="button" data-scenario-id="b">Конфликт в группе из‑за распределения ролей</button>
+                            <button class="scenario-card interactive" type="button" data-scenario-id="c">Бюджет урезали — нужно сохранить качество программы</button>
+                            <div class="scenario-out" aria-live="polite"></div>
+                        </div>
+                    </div>
+                    <div class="panel panel-accent">
+                        <div class="panel-title">Логика выбора</div>
+                        <div class="logic">
+                            <div class="logic-row"><span class="logic-k">Контекст</span><span class="logic-v">сроки · риски · ресурсы</span></div>
+                            <div class="logic-row"><span class="logic-k">Команда</span><span class="logic-v">опыт · мотивация · зрелость</span></div>
+                            <div class="logic-row"><span class="logic-k">Задача</span><span class="logic-v">сложность · новизна · цена ошибки</span></div>
+                        </div>
+                        <button class="btn ghost interactive" type="button" data-modal="situational-tools" aria-haspopup="dialog">Набор инструментов ↗</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 11: Матрица сравнения (кликабельная) -->
+        <div class="slide" id="slide-11">
+            <div class="slide-content">
+                <div class="slide-head">
+                    <h2 class="slide-title light">Сравнение школ</h2>
+                    <div class="slide-caption">Нажимайте ячейки, чтобы увидеть «в чём сильна» и «в чём слабее» каждая школа.</div>
+                </div>
+
+                <div class="matrix-wrap">
+                    <div class="matrix">
+                        <div class="m-head"></div>
+                        <div class="m-head">Сильные стороны</div>
+                        <div class="m-head">Риски</div>
+                        <div class="m-head">Где полезна в СКД</div>
+
+                        <div class="m-row">Научная</div>
+                        <button class="m-cell interactive" type="button" data-modal="mx-scientific-strong">Стандарты, измеримость ↗</button>
+                        <button class="m-cell interactive" type="button" data-modal="mx-scientific-risk">Ригидность ↗</button>
+                        <button class="m-cell interactive" type="button" data-modal="mx-scientific-scd">Репетиции, регламенты ↗</button>
+
+                        <div class="m-row">Административная</div>
+                        <button class="m-cell interactive" type="button" data-modal="mx-admin-strong">Структура, функции ↗</button>
+                        <button class="m-cell interactive" type="button" data-modal="mx-admin-risk">Перегруз правил ↗</button>
+                        <button class="m-cell interactive" type="button" data-modal="mx-admin-scd">Оргкомитет, план‑работ ↗</button>
+
+                        <div class="m-row">Человеческих отношений</div>
+                        <button class="m-cell interactive" type="button" data-modal="mx-hr-strong">Климат, вовлечение ↗</button>
+                        <button class="m-cell interactive" type="button" data-modal="mx-hr-risk">Снижение дисциплины ↗</button>
+                        <button class="m-cell interactive" type="button" data-modal="mx-hr-scd">Команда, волонтёры ↗</button>
+
+                        <div class="m-row">Количественная</div>
+                        <button class="m-cell interactive" type="button" data-modal="mx-quant-strong">Оптимизация, модели ↗</button>
+                        <button class="m-cell interactive" type="button" data-modal="mx-quant-risk">Сложность данных ↗</button>
+                        <button class="m-cell interactive" type="button" data-modal="mx-quant-scd">Бюджеты, расписания ↗</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 12: Применение в СКД + выводы -->
+        <div class="slide" id="slide-12">
+            <div class="slide-content">
+                <div class="slide-head">
+                    <h2 class="slide-title light">Выводы и применение в СКД</h2>
+                    <div class="slide-caption">Сильная практика — это комбинация подходов + адаптация под творческую среду.</div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="panel">
+                        <div class="panel-title">Коротко: как применять</div>
+                        <div class="bullets">
+                            <div class="bullet"><span class="bullet-dot"></span><span>Берём из научной школы — <b>стандарты</b> там, где нужна повторяемость (репетиции, техника безопасности).</span></div>
+                            <div class="bullet"><span class="bullet-dot"></span><span>Из административной — <b>структуру</b>, роли и координацию (оргкомитет, план мероприятий).</span></div>
+                            <div class="bullet"><span class="bullet-dot"></span><span>Из школы отношений — <b>климат</b> и коммуникацию (мотивирование участников и волонтёров).</span></div>
+                            <div class="bullet"><span class="bullet-dot"></span><span>Из количественной — <b>оптимизацию</b> бюджета/расписаний, прогноз посещаемости.</span></div>
+                            <div class="bullet"><span class="bullet-dot"></span><span>Ситуационно — выбираем стиль под задачу и людей.</span></div>
+                        </div>
+                        <div class="chips">
+                            <button class="chip interactive" type="button" data-modal="sources" aria-haspopup="dialog">Источники ↗</button>
+                            <button class="chip interactive" type="button" data-modal="checklist" aria-haspopup="dialog">Чек‑лист руководителю ↗</button>
+                        </div>
+                    </div>
+                    <div class="panel panel-accent">
+                        <div class="panel-title">Финальный акцент</div>
+                        <p class="para">Эффективный менеджмент в СКД — это баланс: порядок и измеримость + доверие и творчество + расчёт ресурсов.</p>
+                        <button class="btn primary interactive" type="button" data-modal="thanks" aria-haspopup="dialog">Спасибо! ↗</button>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -332,6 +549,228 @@
     <div class="progress-bar">
         <div class="progress-fill" id="progressFill"></div>
     </div>
+
+    <!-- Модальные окна -->
+    <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Дополнительная информация">
+        <div class="modal-backdrop" data-modal-close></div>
+        <div class="modal-dialog" role="document">
+            <button class="modal-close interactive" type="button" aria-label="Закрыть" data-modal-close>×</button>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Шаблоны контента для модалок -->
+    <template id="tpl-about-deck">
+        <h3>Навигация и интерактив</h3>
+        <p>Листайте стрелками <b>←</b>/<b>→</b> (или свайпом). Элементы с «↗» открывают краткие справки, кейсы и примеры. <b>Esc</b> — закрыть окно.</p>
+        <div class="modal-grid">
+            <div class="modal-card"><b>Карта</b><br>Оглавление на 2‑м слайде ведёт к нужному разделу.</div>
+            <div class="modal-card"><b>Сравнение</b><br>Матрица на 11‑м слайде — кликабельная.</div>
+            <div class="modal-card"><b>Кейсы</b><br>На 10‑м слайде — выбор ситуации и подсказка решения.</div>
+        </div>
+    </template>
+
+    <template id="tpl-criteria">
+        <h3>Почему эти школы считаются «ведущими»</h3>
+        <ul>
+            <li>Исторически повлияли на формирование управления как науки</li>
+            <li>Дали практические инструменты (структуры, методы, мотивацию, модели)</li>
+            <li>Описывают разные «слои» организации: процессы, людей, систему, контекст</li>
+        </ul>
+    </template>
+
+    <template id="tpl-timeline">
+        <h3>Короткая хронология</h3>
+        <div class="modal-timeline">
+            <div class="tl-item"><span class="tl-year">1900</span><span class="tl-text">Научное управление (Тейлор)</span></div>
+            <div class="tl-item"><span class="tl-year">1916</span><span class="tl-text">Административная школа (Файоль)</span></div>
+            <div class="tl-item"><span class="tl-year">1920</span><span class="tl-text">Бюрократия (Вебер)</span></div>
+            <div class="tl-item"><span class="tl-year">1930</span><span class="tl-text">Человеческие отношения (Мэйо)</span></div>
+            <div class="tl-item"><span class="tl-year">1950+</span><span class="tl-text">Количественная школа, системный и ситуационный подходы</span></div>
+        </div>
+    </template>
+
+    <template id="tpl-terms">
+        <h3>Термины</h3>
+        <div class="modal-grid">
+            <div class="modal-card"><b>Школа</b><br>набор идей и методов, связанных общим взглядом на управление.</div>
+            <div class="modal-card"><b>Подход</b><br>способ смотреть на организацию (система/ситуация) и выбирать решения.</div>
+            <div class="modal-card"><b>Инструмент</b><br>конкретная техника: график, регламент, мотивационная программа, модель.</div>
+        </div>
+    </template>
+
+    <template id="tpl-taylor">
+        <h3>Ф. Тейлор: «лучший способ»</h3>
+        <ul>
+            <li>Разложение труда на операции и измерение времени</li>
+            <li>Стандартизация процедур и инструментов</li>
+            <li>Подбор и обучение исполнителей</li>
+            <li>Стимулирование за результат (с осторожностью в творческой среде)</li>
+        </ul>
+        <p class="modal-note"><b>В СКД:</b> полезно для репетиций, техпроцессов, подготовки сцены и логистики; важно не «сломать» творчество.</p>
+    </template>
+
+    <template id="tpl-gilbreths">
+        <h3>Ф. и Л. Гилбреты: анализ движений</h3>
+        <ul>
+            <li>Поиск лишних движений и потерь</li>
+            <li>Эргономика и безопасность</li>
+            <li>Повышение качества через удобство процесса</li>
+        </ul>
+        <p class="modal-note"><b>В СКД:</b> постановка сцены, монтаж/демонтаж, работа с реквизитом и костюмами.</p>
+    </template>
+
+    <template id="tpl-gantt">
+        <h3>Диаграмма Гантта</h3>
+        <p>Инструмент визуального планирования сроков и зависимостей задач. Удобен для подготовки мероприятий и репетиций.</p>
+        <div class="gantt-mini" aria-hidden="true">
+            <div class="g-row"><span class="g-l">Сценарий</span><span class="g-b b1"></span></div>
+            <div class="g-row"><span class="g-l">Репетиции</span><span class="g-b b2"></span></div>
+            <div class="g-row"><span class="g-l">Реклама</span><span class="g-b b3"></span></div>
+            <div class="g-row"><span class="g-l">Техника</span><span class="g-b b4"></span></div>
+        </div>
+    </template>
+
+    <template id="tpl-fayol-principles">
+        <h3>Принципы Файоля (шпаргалка)</h3>
+        <p>Принципы помогают выстроить порядок и ответственность. В учреждениях культуры важно сочетать их с гибкостью и творческой автономией.</p>
+        <p class="modal-note"><b>Пример:</b> «Единоначалие» уменьшает хаос в оргкомитете, но художественные решения лучше оставлять экспертам.</p>
+    </template>
+
+    <template id="tpl-fayol-functions">
+        <h3>5 функций управления (Файоль)</h3>
+        <p>В современном изложении чаще используют схему: планирование → организация → руководство → координация → контроль.</p>
+        <p class="modal-note"><b>В СКД:</b> удобно как «каркас» управления проектом мероприятия.</p>
+    </template>
+
+    <template id="tpl-weber">
+        <h3>М. Вебер: рациональная бюрократия</h3>
+        <ul>
+            <li>Формальные правила и процедуры</li>
+            <li>Иерархия полномочий</li>
+            <li>Компетенции по должностям</li>
+            <li>Документирование решений</li>
+        </ul>
+        <p class="modal-note"><b>Важно:</b> бюрократия полезна как «защита от хаоса», но опасна, когда заменяет цель процессом.</p>
+    </template>
+
+    <template id="tpl-weber-case">
+        <h3>Кейс: Дом культуры и согласования</h3>
+        <p>Если каждое решение проходит 5 подписей, сроки горят. Решение: регламенты + делегирование + «быстрые дорожки» для типовых задач.</p>
+        <p class="modal-note"><b>Компромисс:</b> сохраняем контроль рисков, ускоряем операционные решения.</p>
+    </template>
+
+    <template id="tpl-mayo-hawthorne">
+        <h3>Хоторнский эффект</h3>
+        <p>Сам факт внимания к людям и условиям труда может повышать результат (ощущение значимости, включённости).</p>
+        <p class="modal-note"><b>В СКД:</b> регулярные разборы, признание вклада, поддержка перед выступлениями.</p>
+    </template>
+
+    <template id="tpl-group-norms">
+        <h3>Групповые нормы</h3>
+        <p>Неформальные правила группы могут усиливать дисциплину и качество — или тормозить изменения. Руководителю важно работать с нормами мягко.</p>
+    </template>
+
+    <template id="tpl-leadership">
+        <h3>Стиль лидерства</h3>
+        <p>Культура команды зависит от поведения лидера: коммуникация, справедливость, обратная связь, участие в решениях.</p>
+    </template>
+
+    <template id="tpl-maslow-1">
+        <h3>Физиологические потребности</h3>
+        <p>Базовые условия: отдых, питание, комфорт. Без базы остальные уровни «не работают».</p>
+    </template>
+    <template id="tpl-maslow-2">
+        <h3>Безопасность</h3>
+        <p>Предсказуемость, стабильность, правила и психологическая безопасность.</p>
+    </template>
+    <template id="tpl-maslow-3">
+        <h3>Принадлежность</h3>
+        <p>Командность, принятие, поддержка, «мы».</p>
+    </template>
+    <template id="tpl-maslow-4">
+        <h3>Уважение</h3>
+        <p>Признание компетентности, статус, доверие, ответственность.</p>
+    </template>
+    <template id="tpl-maslow-5">
+        <h3>Самореализация</h3>
+        <p>Рост, мастерство, творчество, смысл — особенно важно в СКД‑среде.</p>
+    </template>
+
+    <template id="tpl-mcgregor-x">
+        <h3>Теория X</h3>
+        <p>Руководитель исходит из предположения, что люди избегают работы и ответственности — поэтому нужны контроль и жесткие правила.</p>
+    </template>
+    <template id="tpl-mcgregor-y">
+        <h3>Теория Y</h3>
+        <p>Предположение: люди готовы брать ответственность и развиваться — задача руководителя создать условия и смысл.</p>
+    </template>
+
+    <template id="tpl-quant-1"><h3>Планирование ресурсов</h3><p>Распределение времени, людей, оборудования, залов. Особенно полезно для серии мероприятий.</p></template>
+    <template id="tpl-quant-2"><h3>Очереди и поток посетителей</h3><p>Как не создавать «узкие места»: вход, гардероб, касса, посадка.</p></template>
+    <template id="tpl-quant-3"><h3>Оптимизация расписаний</h3><p>Согласование репетиций, залов, педагогов, транспорта и дедлайнов.</p></template>
+    <template id="tpl-quant-4"><h3>Бюджетирование</h3><p>План‑факт, сценарии (лучший/базовый/стресс), контроль затрат и резерв.</p></template>
+
+    <template id="tpl-system-input"><h3>Входы системы</h3><p>Ресурсы: люди, деньги, время, помещения, партнёры, аудитория.</p></template>
+    <template id="tpl-system-process"><h3>Процессы</h3><p>Подготовка, репетиции, коммуникации, производство контента, операционные процедуры.</p></template>
+    <template id="tpl-system-output"><h3>Выходы</h3><p>Результат: качество программы, эмоции аудитории, социальный эффект, показатели посещаемости.</p></template>
+    <template id="tpl-system-feedback"><h3>Обратная связь</h3><p>Отзывы, метрики, разбор ошибок, улучшения следующего цикла.</p></template>
+    <template id="tpl-system-case"><h3>Кейс: фестиваль</h3><p>Система: партнёры и бюджет → оргкомитет → программа → событие → оценка и отчёт → улучшение следующего фестиваля.</p></template>
+
+    <template id="tpl-situational-tools">
+        <h3>Инструменты ситуационного подхода</h3>
+        <ul>
+            <li>Диагностика задачи и зрелости команды</li>
+            <li>Выбор стиля: директивный / поддерживающий / делегирующий</li>
+            <li>Гибкие планы (буферы, сценарии)</li>
+            <li>Коммуникации и договорённости</li>
+        </ul>
+    </template>
+
+    <template id="tpl-mx-scientific-strong"><h3>Научная школа — сильные стороны</h3><p>Измеримость, стандарты, обучаемые процедуры, предсказуемый результат.</p></template>
+    <template id="tpl-mx-scientific-risk"><h3>Научная школа — риски</h3><p>Жёсткость, снижение творчества, сопротивление при «чрезмерном регламенте».</p></template>
+    <template id="tpl-mx-scientific-scd"><h3>Научная школа в СКД</h3><p>Репетиционные регламенты, чек‑листы безопасности, стандарты подготовки площадки.</p></template>
+
+    <template id="tpl-mx-admin-strong"><h3>Административная — сильные стороны</h3><p>Понятная структура, роли, координация, контроль, управляемость проекта.</p></template>
+    <template id="tpl-mx-admin-risk"><h3>Административная — риски</h3><p>Риск «переписать всё правилами», если нет обратной связи и гибкости.</p></template>
+    <template id="tpl-mx-admin-scd"><h3>Административная в СКД</h3><p>Оргкомитеты, положения, календарные планы, распределение ответственности.</p></template>
+
+    <template id="tpl-mx-hr-strong"><h3>Человеческие отношения — сильные стороны</h3><p>Вовлечение, климат, снижение конфликтов, удержание участников.</p></template>
+    <template id="tpl-mx-hr-risk"><h3>Человеческие отношения — риски</h3><p>Если «мягкость» без рамок — падает дисциплина и сроки.</p></template>
+    <template id="tpl-mx-hr-scd"><h3>Человеческие отношения в СКД</h3><p>Работа с коллективом, волонтёрами, творческими группами и партнёрами.</p></template>
+
+    <template id="tpl-mx-quant-strong"><h3>Количественная — сильные стороны</h3><p>Оптимизация ресурсов, прогнозирование, сценарное планирование.</p></template>
+    <template id="tpl-mx-quant-risk"><h3>Количественная — риски</h3><p>Нужны данные и компетенции; не всё можно адекватно измерить.</p></template>
+    <template id="tpl-mx-quant-scd"><h3>Количественная в СКД</h3><p>Бюджеты, расписания, поток посетителей, закупки и логистика.</p></template>
+
+    <template id="tpl-sources">
+        <h3>Источники (кратко)</h3>
+        <ol>
+            <li>Ф. Тейлор. Принципы научного управления.</li>
+            <li>А. Файоль. Общее и промышленное управление.</li>
+            <li>М. Вебер. Хозяйство и общество (о бюрократии).</li>
+            <li>Э. Мэйо. Исследования человеческих отношений.</li>
+            <li>Современные учебники по менеджменту и управлению проектами.</li>
+        </ol>
+        <p class="modal-note">Если нужно — могу оформить список по ГОСТ/APA под ваш шаблон кафедры.</p>
+    </template>
+
+    <template id="tpl-checklist">
+        <h3>Чек‑лист руководителю СКД‑проекта</h3>
+        <ul>
+            <li>Цель, критерии успеха, ограничения</li>
+            <li>Роли и ответственность (кто за что отвечает)</li>
+            <li>План‑график + буферы</li>
+            <li>Коммуникации: когда, с кем, в каком формате</li>
+            <li>Риски и план «Б»</li>
+            <li>Пост‑анализ: что улучшить в следующий раз</li>
+        </ul>
+    </template>
+
+    <template id="tpl-thanks">
+        <h3>Спасибо за внимание!</h3>
+        <p>Если хотите — добавлю ещё 2–3 слайда: «современные подходы (Agile/Lean)» и «практический пример управления коллективом».</p>
+    </template>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="script.js"></script>

@@ -1,7 +1,7 @@
 // Инициализация Three.js
 let scene, camera, renderer;
 let currentSlide = 1;
-const totalSlides = 8;
+const totalSlides = 12;
 let particles = [];
 
 // Система частиц (оптимизирована для мобильных)
@@ -91,21 +91,25 @@ const slideObjects = {
     slide5: [],
     slide6: [],
     slide7: [],
-    slide8: []
+    slide8: [],
+    slide9: [],
+    slide10: [],
+    slide11: [],
+    slide12: []
 };
 
 function createSlideObjects() {
-    // Слайд 1: Книга и здание университета
+    // Слайд 1: Книга и здание (оставляем как декоративный слой)
     createBook();
     createUniversityBuilding();
     
-    // Слайд 2: Глобус
+    // Слайд 2: Глобус (декоративно)
     createGlobe();
     
     // Слайд 3: Плавающие иконки
     createFloatingIcons();
     
-    // Слайд 4: Круговая диаграмма функций
+    // Слайд 4: Круговая диаграмма (как абстракция)
     createFunctionsDiagram();
     
     // Слайд 6: Сцена
@@ -610,7 +614,6 @@ function initNavigation() {
         indicator.className = 'indicator';
         if (i === 1) indicator.classList.add('active');
         indicator.addEventListener('click', () => {
-            console.log('Переход к слайду:', i);
             goToSlide(i);
         });
         indicators.appendChild(indicator);
@@ -618,14 +621,12 @@ function initNavigation() {
     
     // Кнопки навигации
     prevBtn.addEventListener('click', () => {
-        console.log('Кнопка "Назад" нажата, текущий слайд:', currentSlide);
         if (currentSlide > 1) {
             goToSlide(currentSlide - 1);
         }
     });
     
     nextBtn.addEventListener('click', () => {
-        console.log('Кнопка "Вперед" нажата, текущий слайд:', currentSlide);
         if (currentSlide < totalSlides) {
             goToSlide(currentSlide + 1);
         }
@@ -715,21 +716,12 @@ function initNavigation() {
 
 function goToSlide(slideNum) {
     if (slideNum < 1 || slideNum > totalSlides) {
-        console.warn('Недопустимый номер слайда:', slideNum);
         return;
     }
     
-    console.log(`Переключение со слайда ${currentSlide} на слайд ${slideNum}`);
-    
-    const currentSlideEl = document.getElementById(`slide-${currentSlide}`);
     const newSlideEl = document.getElementById(`slide-${slideNum}`);
     
-    if (!currentSlideEl) {
-        console.error('Текущий слайд не найден:', `slide-${currentSlide}`);
-    }
-    
     if (!newSlideEl) {
-        console.error('Новый слайд не найден:', `slide-${slideNum}`);
         return;
     }
     
@@ -751,21 +743,24 @@ function goToSlide(slideNum) {
     // Обновляем кнопки и индикаторы
     if (window.updateButtons) {
         window.updateButtons();
-    } else {
-        console.warn('Функция updateButtons не найдена');
     }
     
     // Показ/скрытие 3D объектов
     if (typeof update3DObjectsVisibility === 'function') {
         update3DObjectsVisibility();
     }
+
+    // hash routing (удобно для шаринга)
+    try {
+        history.replaceState(null, '', `#${slideNum}`);
+    } catch (_) {
+        // ignore
+    }
     
     // Прокрутка к началу слайда на мобильных
     if (window.innerWidth <= 768) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-    
-    console.log(`Слайд ${slideNum} активирован`);
 }
 
 function update3DObjectsVisibility() {
@@ -785,6 +780,176 @@ function update3DObjectsVisibility() {
     }
 }
 
+// ======================
+// Interactivity (modals, quizzes, spotlight)
+// ======================
+
+function setPointerVars(el, ev) {
+    const rect = el.getBoundingClientRect();
+    const x = Math.min(Math.max((ev.clientX - rect.left) / rect.width, 0), 1);
+    const y = Math.min(Math.max((ev.clientY - rect.top) / rect.height, 0), 1);
+    el.style.setProperty('--px', `${Math.round(x * 100)}%`);
+    el.style.setProperty('--py', `${Math.round(y * 100)}%`);
+    el.style.setProperty('--mx', `${Math.round(x * 100)}%`);
+    el.style.setProperty('--my', `${Math.round(y * 100)}%`);
+}
+
+function initSpotlight() {
+    const targets = document.querySelectorAll('.interactive, .panel');
+    targets.forEach(el => {
+        el.addEventListener('pointermove', (ev) => setPointerVars(el, ev));
+    });
+}
+
+function initTOC() {
+    document.querySelectorAll('[data-goto]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const slide = Number(btn.getAttribute('data-goto'));
+            if (Number.isFinite(slide)) goToSlide(slide);
+        });
+    });
+}
+
+function initModal() {
+    const modal = document.getElementById('modal');
+    const body = document.getElementById('modalBody');
+    if (!modal || !body) return;
+
+    let lastFocus = null;
+
+    const open = (key) => {
+        const tpl = document.getElementById(`tpl-${key}`);
+        if (!tpl) return;
+        body.innerHTML = '';
+        body.appendChild(tpl.content.cloneNode(true));
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        lastFocus = document.activeElement;
+        document.body.style.overflow = 'hidden';
+        const closeBtn = modal.querySelector('.modal-close');
+        if (closeBtn) closeBtn.focus();
+    };
+
+    const close = () => {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        body.innerHTML = '';
+        if (lastFocus && typeof lastFocus.focus === 'function') {
+            try { lastFocus.focus(); } catch (_) { /* ignore */ }
+        }
+    };
+
+    modal.addEventListener('click', (e) => {
+        const t = e.target;
+        if (t && t.matches && t.matches('[data-modal-close]')) close();
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) close();
+    });
+
+    document.querySelectorAll('[data-modal]').forEach(el => {
+        el.addEventListener('click', () => {
+            const key = el.getAttribute('data-modal');
+            if (key) open(key);
+        });
+    });
+
+    // expose for other interactions
+    window.__openModal = open;
+    window.__closeModal = close;
+}
+
+function initQuiz() {
+    document.querySelectorAll('[data-quiz]').forEach(quiz => {
+        const out = quiz.querySelector('.quiz-result');
+        if (!out) return;
+        quiz.querySelectorAll('[data-answer]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const a = btn.getAttribute('data-answer');
+                if (a === 'good') {
+                    out.textContent = 'Сильный выбор: усиливает доверие, вовлечённость и качество. Это логика школы человеческих отношений.';
+                } else if (a === 'mid') {
+                    out.textContent = 'Частично работает, но быстро «упирается в потолок». В СКД особенно важны нематериальные факторы.';
+                } else {
+                    out.textContent = 'Риск: напряжение, выгорание, падение инициативы. Контроль нужен, но дозировано и по смыслу.';
+                }
+            });
+        });
+    });
+}
+
+function initKeyboardClickables() {
+    // Support Enter/Space for elements pretending to be buttons
+    document.querySelectorAll('[role="button"][data-modal], .step[role="button"][data-modal]').forEach(el => {
+        el.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                const key = el.getAttribute('data-modal');
+                if (key && window.__openModal) window.__openModal(key);
+            }
+        });
+    });
+}
+
+function initMeter() {
+    const meter = document.querySelector('[data-meter]');
+    if (!meter) return;
+    const fill = meter.querySelector('.meter-fill');
+    const out = meter.querySelector('.meter-text');
+    const btn = meter.querySelector('[data-meter-action="rand"]');
+    if (!fill || !out || !btn) return;
+
+    const render = (value) => {
+        const v = Math.min(Math.max(value, 0), 100);
+        fill.style.width = `${v}%`;
+        if (v < 35) out.textContent = `Низкая нагрузка (${v}%). Можно усилить рекламу/партнёрства, улучшить тайминг.`;
+        else if (v < 75) out.textContent = `Нормальная нагрузка (${v}%). Стабильный поток, удобно планировать сервис.`;
+        else out.textContent = `Высокая нагрузка (${v}%). Проверьте очереди, гардероб, навигацию, безопасность.`;
+    };
+
+    btn.addEventListener('click', () => {
+        const v = Math.floor(15 + Math.random() * 80);
+        render(v);
+    });
+
+    render(42);
+}
+
+function initScenario() {
+    const wrap = document.querySelector('[data-scenario]');
+    if (!wrap) return;
+    const out = wrap.querySelector('.scenario-out');
+    if (!out) return;
+
+    const map = {
+        a: 'Срочно: комбинируйте научный подход (чёткие шаги, чек‑лист) + поддержка (снять стресс, дать наставника).',
+        b: 'Конфликт: фокус на человеческие отношения (медиация, правила команды) + административная ясность ролей.',
+        c: 'Бюджет: количественная школа (план‑факт, оптимизация) + системный взгляд (что можно заменить без потери ценности).',
+    };
+
+    wrap.querySelectorAll('[data-scenario-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-scenario-id');
+            out.textContent = map[id] || 'Выберите ситуацию.';
+        });
+    });
+
+    out.textContent = 'Выберите ситуацию слева — появится подсказка.';
+}
+
+function initHashRouting() {
+    const m = window.location.hash.match(/^#(\d+)$/);
+    if (m) {
+        const n = Number(m[1]);
+        if (Number.isFinite(n)) {
+            // defer to ensure navigation exists
+            setTimeout(() => goToSlide(Math.min(Math.max(n, 1), totalSlides)), 0);
+        }
+    }
+}
+
 // Инициализация при загрузке страницы
 window.addEventListener('DOMContentLoaded', () => {
     try {
@@ -793,12 +958,22 @@ window.addEventListener('DOMContentLoaded', () => {
         
         // Сначала инициализируем навигацию (она критична)
         initNavigation();
+        initHashRouting();
         
         // Убеждаемся, что первый слайд активен
         const firstSlide = document.getElementById('slide-1');
         if (firstSlide) {
             firstSlide.classList.add('active');
         }
+
+        // Интерактивность (кликабельные элементы)
+        initSpotlight();
+        initTOC();
+        initModal();
+        initKeyboardClickables();
+        initQuiz();
+        initMeter();
+        initScenario();
         
         // Затем инициализируем 3D (может не загрузиться, но это не критично)
         try {
@@ -806,24 +981,18 @@ window.addEventListener('DOMContentLoaded', () => {
                 init3D();
                 update3DObjectsVisibility();
             } else {
-                console.warn('Three.js не загружен, презентация будет работать без 3D эффектов');
             }
         } catch (error3d) {
-            console.warn('Ошибка инициализации 3D (не критично):', error3d);
         }
-        
-        console.log('Презентация инициализирована, текущий слайд:', currentSlide);
-        
+
         // Делаем функцию goToSlide доступной глобально для тестирования
         window.goToSlide = goToSlide;
         window.currentSlide = () => currentSlide;
     } catch (error) {
-        console.error('Ошибка инициализации:', error);
         // Все равно инициализируем навигацию
         try {
             initNavigation();
         } catch (navError) {
-            console.error('Критическая ошибка навигации:', navError);
         }
     }
 });
